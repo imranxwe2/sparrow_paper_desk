@@ -1,78 +1,40 @@
-to run open the folder with code in powershell make sure you have npm installed
+<img src="portfolio-cover.svg" width="100%" alt="Sparrow paper trading desk · illustrated candlestick chart">
+
+# Sparrow · Paper trading simulator for beginners
+
+Practice reading candlestick charts, placing orders and tracking a portfolio with simulated prices and virtual cash. Sparrow runs in the browser and as a Windows desktop app.
+
+**[Try the web demo](https://sparrow-paper-desk.vercel.app/)** · [Download the portable Windows app](https://github.com/imranxwe2/sparrow_paper_desk/releases/download/Main/Sparrow.Paper-1.0.0-Portable.exe) · [Releases](https://github.com/imranxwe2/sparrow_paper_desk/releases)
+
+## Try a practice trade
+
+1. Complete the walkthrough and choose a symbol on the trading desk.
+2. Read the chart and place a small simulated buy order.
+3. Check your cash and holdings in the portfolio. Compare the buy and sell fees when you close the position.
+
+The [market simulator](src/lib/mockMarket.ts) generates practice prices. The app does not execute real trades.
+
+## Run locally
+
+Install Node.js and npm, then run these commands from the repository root.
+
+```sh
+npm ci
 npm run dev
-
-
-
-# React + TypeScript + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open the local URL printed by Vite. For the desktop version, use `npm run electron:dev` instead of the web dev command.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Command | Purpose |
+| --- | --- |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Check TypeScript and build the website |
+| `npm run preview` | Preview the production build |
+| `npm run dist:win` | Build the portable Windows application |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## How it works
+
+- **React and TypeScript** power the [trading desk](src/pages/TradeDesk.tsx) and [portfolio](src/pages/Portfolio.tsx).
+- **Lightweight Charts** renders the [candlestick chart](src/components/CandleChart.tsx).
+- [Trading state](src/context/PaperTradingContext.tsx) manages the virtual account. [Fee calculations](src/lib/paperFees.ts) are separate from price generation.
+- **Electron** packages the desktop app. For a separate Supabase deployment, the [client](src/lib/supabase.ts) reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Only use client-safe configuration in a browser build.
